@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Realm | Next-Gen Computing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712; /* Deep dark background */
+            color: #ffffff;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Canvas fixed to background */
+        #quantum-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            outline: none;
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-nav {
+            background: linear-gradient(to bottom, rgba(3, 7, 18, 0.9) 0%, rgba(3, 7, 18, 0) 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563; 
+        }
+
+        /* Glowing text effect */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Three.js Background Canvas -->
+    <canvas id="quantum-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="atom" class="text-cyan-400 w-8 h-8"></i>
+                    <span class="font-display font-bold text-xl tracking-wider text-white">Q-CORE</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" class="text-cyan-400 font-medium px-3 py-2 rounded-md text-sm transition hover:text-cyan-300">Simulation</a>
+                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition">Architecture</a>
+                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition">Research</a>
+                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition">About Us</a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <button class="glass-panel px-6 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition-all border border-cyan-500/30 text-cyan-50">
+                        Initialize System
+                    </button>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 pt-20">
+        
+        <!-- Hero Section -->
+        <div class="text-center max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-6">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+                System is in Superposition
+            </div>
+            <h1 class="text-5xl sm:text-7xl font-display font-bold tracking-tight mb-6 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 text-glow">
+                Quantum State <br /> Dynamics
+            </h1>
+            <p class="mt-4 text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
+                Explore the subatomic realm. Our simulation engine models wave-function collapse, entanglement, and probability clouds in real-time.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="px-8 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium hover:from-cyan-400 hover:to-blue-500 transition-all shadow-[0_0_20px_rgba(6,182,212,0.4)] flex items-center justify-center gap-2">
+                    <i data-lucide="play" class="w-4 h-4 fill-current"></i> Run Simulation
+                </button>
+                <button class="px-8 py-3 rounded-full glass-panel text-white font-medium hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> Read Documentation
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats/Info Cards -->
+        <div class="w-full max-w-6xl mx-auto mt-24 grid grid-cols-1 sm:grid-cols-3 gap-6 pb-20">
+            <!-- Card 1 -->
+            <div class="glass-panel p-6 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                <div class="w-12 h-12 rounded-lg bg-cyan-500/20 flex items-center justify-center mb-4 border border-cyan-500/30">
+                    <i data-lucide="cpu" class="text-cyan-400 w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-display font-semibold mb-2 text-white">433 Qubits</h3>
+                <p class="text-sm text-gray-400">Coherence maintained across a highly scaled topological processor architecture.</p>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="glass-panel p-6 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center mb-4 border border-purple-500/30">
+                    <i data-lucide="network" class="text-purple-400 w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-display font-semibold mb-2 text-white">Entanglement Net</h3>
+                <p class="text-sm text-gray-400">Instantaneous state correlation across macro-distances simulating quantum teleportation.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-panel p-6 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                <div class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center mb-4 border border-blue-500/30">
+                    <i data-lucide="activity" class="text-blue-400 w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-display font-semibold mb-2 text-white">99.9% Fidelity</h3>
+                <p class="text-sm text-gray-400">Industry-leading error correction minimizing decoherence in harsh environments.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --------------------------------------------------------
+        // THREE.JS QUANTUM ANIMATION
+        // --------------------------------------------------------
+        window.onload = function() {
+            const canvas = document.getElementById('quantum-canvas');
+            
+            // Scene Setup
+            const scene = new THREE.Scene();
+            // Add slight fog for depth
+            scene.fog = new THREE.FogExp2(0x030712, 0.0015);
+
+            // Camera Setup
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000);
+            camera.position.z = 400;
+
+            // Renderer Setup
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true
+            });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // optimize performance
+
+            // Mouse interaction variables
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            // --------------------------------------------------------
+            // Create Quantum Structures (Orbitals & Probability Cloud)
+            // --------------------------------------------------------
+            const mainGroup = new THREE.Group();
+            scene.add(mainGroup);
+
+            // 1. Core Probability Cloud (Dense center)
+            const cloudGeometry = new THREE.BufferGeometry();
+            const cloudParticles = 12000;
+            const cloudPositions = new Float32Array(cloudParticles * 3);
+            const cloudColors = new Float32Array(cloudParticles * 3);
+            const cloudSizes = new Float32Array(cloudParticles);
+
+            const colorInner = new THREE.Color(0x00ffff); // Cyan
+            const colorOuter = new THREE.Color(0x8a2be2); // BlueViolet
+
+            for (let i = 0; i < cloudParticles; i++) {
+                // Spherical distribution with higher density in center (Gaussian-like)
+                const radius = 150 * Math.pow(Math.random(), 3); 
+                const theta = Math.random() * 2 * Math.PI;
+                const phi = Math.acos(2 * Math.random() - 1);
+
+                const x = radius * Math.sin(phi) * Math.cos(theta);
+                const y = radius * Math.sin(phi) * Math.sin(theta);
+                const z = radius * Math.cos(phi);
+
+                cloudPositions[i * 3] = x;
+                cloudPositions[i * 3 + 1] = y;
+                cloudPositions[i * 3 + 2] = z;
+
+                // Color based on distance from center
+                const distanceRatio = radius / 150;
+                const mixedColor = colorInner.clone().lerp(colorOuter, distanceRatio);
+                
+                cloudColors[i * 3] = mixedColor.r;
+                cloudColors[i * 3 + 1] = mixedColor.g;
+                cloudColors[i * 3 + 2] = mixedColor.b;
+
+                cloudSizes[i] = Math.random() * 1.5;
+            }
+
+            cloudGeometry.setAttribute('position', new THREE.BufferAttribute(cloudPositions, 3));
+            cloudGeometry.setAttribute('color', new THREE.BufferAttribute(cloudColors, 3));
+            cloudGeometry.setAttribute('size', new THREE.BufferAttribute(cloudSizes, 1));
+
+            // Custom texture for soft particles (creates a glow instead of sharp squares)
+            const createCircleTexture = () => {
+                const matCanvas = document.createElement('canvas');
+                matCanvas.width = 32;
+                matCanvas.height = 32;
+                const context = matCanvas.getContext('2d');
+                const gradient = context.createRadialGradient(16, 16, 0, 16, 16, 16);
+                gradient.addColorStop(0, 'rgba(255,255,255,1)');
+                gradient.addColorStop(0.2, 'rgba(255,255,255,0.8)');
+                gradient.addColorStop(0.5, 'rgba(255,255,255,0.2)');
+                gradient.addColorStop(1, 'rgba(0,0,0,0)');
+                context.fillStyle = gradient;
+                context.fillRect(0, 0, 32, 32);
+                const texture = new THREE.Texture(matCanvas);
+                texture.needsUpdate = true;
+                return texture;
+            };
+
+            const particleTexture = createCircleTexture();
+
+            const cloudMaterial = new THREE.PointsMaterial({
+                size: 2.0,
+                vertexColors: true,
+                map: particleTexture,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            const cloudSystem = new THREE.Points(cloudGeometry, cloudMaterial);
+            mainGroup.add(cloudSystem);
+
+
+            // 2. Quantum Orbitals (Rings)
+            const createOrbital = (radius, tube, radialSegments, tubularSegments, colorHex, rotationSpeed) => {
+                const geometry = new THREE.TorusKnotGeometry(radius, tube, tubularSegments, radialSegments, 2, 3);
+                
+                // Convert geometry to points
+                const pointsGeometry = new THREE.BufferGeometry();
+                const positions = geometry.attributes.position.array;
+                const ptCount = positions.length / 3;
+                
+                const ptColors = new Float32Array(ptCount * 3);
+                const color = new THREE.Color(colorHex);
+                
+                for(let i=0; i<ptCount; i++) {
+                    ptColors[i*3] = color.r;
+                    ptColors[i*3+1] = color.g;
+                    ptColors[i*3+2] = color.b;
+                }
+                
+                pointsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                pointsGeometry.setAttribute('color', new THREE.BufferAttribute(ptColors, 3));
+
+                const material = new THREE.PointsMaterial({
+                    size: 1.5,
+                    vertexColors: true,
+                    map: particleTexture,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false,
+                    transparent: true,
+                    opacity: 0.6
+                });
+
+                const orbital = new THREE.Points(pointsGeometry, material);
+                orbital.userData = { rotationSpeed: rotationSpeed };
+                return orbital;
+            };
+
+            const orbitals = [];
+            // Create a few intersecting orbitals
+            const orb1 = createOrbital(180, 40, 64, 8, 0x00ffff, {x: 0.001, y: 0.002, z: 0.0005}); // Cyan
+            const orb2 = createOrbital(220, 20, 64, 8, 0xff00ff, {x: -0.0015, y: 0.001, z: -0.001}); // Magenta
+            const orb3 = createOrbital(260, 10, 64, 8, 0x4169e1, {x: 0.002, y: -0.001, z: 0.0015}); // RoyalBlue
+
+            orb1.rotation.x = Math.PI / 2;
+            orb2.rotation.y = Math.PI / 3;
+            orb3.rotation.z = Math.PI / 4;
+
+            orbitals.push(orb1, orb2, orb3);
+            orbitals.forEach(o => mainGroup.add(o));
+
+
+            // 3. Floating Background Energy Particles
+            const bgGeometry = new THREE.BufferGeometry();
+            const bgCount = 3000;
+            const bgPositions = new Float32Array(bgCount * 3);
+            
+            for(let i=0; i<bgCount; i++) {
+                bgPositions[i*3] = (Math.random() - 0.5) * 1500;
+                bgPositions[i*3+1] = (Math.random() - 0.5) * 1500;
+                bgPositions[i*3+2] = (Math.random() - 0.5) * 1500;
+            }
+            
+            bgGeometry.setAttribute('position', new THREE.BufferAttribute(bgPositions, 3));
+            const bgMaterial = new THREE.PointsMaterial({
+                color: 0x4444ff,
+                size: 1.0,
+                map: particleTexture,
+                blending: THREE.AdditiveBlending,
+                transparent: true,
+                opacity: 0.3,
+                depthWrite: false
+            });
+            const bgSystem = new THREE.Points(bgGeometry, bgMaterial);
+            scene.add(bgSystem);
+
+            // --------------------------------------------------------
+            // Animation Loop
+            // --------------------------------------------------------
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                const time = clock.getElapsedTime();
+                const delta = clock.getDelta();
+
+                // Rotate inner cloud
+                cloudSystem.rotation.y += 0.001;
+                cloudSystem.rotation.z += 0.0005;
+
+                // Make the cloud "breathe" (Quantum fluctuation)
+                const scale = 1 + Math.sin(time * 2) * 0.05;
+                cloudSystem.scale.set(scale, scale, scale);
+
+                // Rotate Orbitals
+                orbitals.forEach(orb => {
+                    orb.rotation.x += orb.userData.rotationSpeed.x;
+                    orb.rotation.y += orb.userData.rotationSpeed.y;
+                    orb.rotation.z += orb.userData.rotationSpeed.z;
+                });
+
+                // Slowly rotate background particles
+                bgSystem.rotation.y += 0.0002;
+                bgSystem.rotation.x += 0.0001;
+
+                // Mouse interaction - Parallax effect
+                targetX = mouseX * 0.001;
+                targetY = mouseY * 0.001;
+                
+                // Smooth camera movement towards target
+                mainGroup.rotation.y += 0.05 * (targetX - mainGroup.rotation.y);
+                mainGroup.rotation.x += 0.05 * (targetY - mainGroup.rotation.x);
+                
+                // Slight camera drift
+                camera.position.x += (mouseX * 0.1 - camera.position.x) * 0.02;
+                camera.position.y += (-mouseY * 0.1 - camera.position.y) * 0.02;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            // Start animation
+            animate();
+
+            // Handle Window Resize
+            window.addEventListener('resize', onWindowResize, false);
+
+            function onWindowResize() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        };
+    </script>
+</body>
+</html>
